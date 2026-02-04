@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="60" viewBox="0 0 160 60">
+  <rect width="160" height="60" rx="8" fill="#0f172a" />
+  <g transform="translate(12,10)">
+    <circle cx="24" cy="20" r="16" fill="#fff" />
+    <path d="M24 10 L28 16 L24 22 L20 16 Z" fill="#0f172a" />
+    <circle cx="24" cy="20" r="3" fill="#0f172a" />
+  </g>
+  <text x="78" y="34" font-family="Poppins, Inter, sans-serif" font-size="14" fill="#fff" dominant-baseline="middle">Premier League</text>
+</svg>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cá cược - BET Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/home.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container navbar-content">
+            <div class="logo">BET<span>•</span>PLATFORM</div>
+            <div class="nav-links">
+                <a href="/pages/home.html" class="nav-link active">Cá cược</a>
+                <a href="/pages/account.html" class="nav-link">Tài khoản</a>
+                <a href="#" class="nav-link">Hỗ trợ</a>
+            </div>
+            <div class="user-section">
+                <button class="theme-toggle" onclick="toggleDarkMode()">🌙</button>
+                <div class="user-info">
+                    <span id="username">User</span>
+                    <button id="adminBtn" onclick="goToAdmin()" class="btn btn-warning" style="display:none;">Admin</button>
+                    <button onclick="logout()" class="btn btn-secondary">Đăng xuất</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container main-content">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <h3>Bộ lọc</h3>
+                <div class="filter-group">
+                    <label>
+                        <input type="checkbox" checked onchange="filterMatches()"> Sắp đá
+                    </label>
+                    <label>
+                        <input type="checkbox" checked onchange="filterMatches()"> Đang đá
+                    </label>
+                    <label>
+                        <input type="checkbox" checked onchange="filterMatches()"> Kết thúc
+                    </label>
+                </div>
+            </div>
+            
+            <div class="sidebar-section">
+                <h3>Giải đấu</h3>
+                <div class="league-filter">
+                    <button class="league-btn active" onclick="filterByLeague('all')">Tất cả</button>
+                    <button class="league-btn" onclick="filterByLeague('Premier League')">Premier League</button>
+                    <button class="league-btn" onclick="filterByLeague('La Liga')">La Liga</button>
+                    <button class="league-btn" onclick="filterByLeague('Serie A')">Serie A</button>
+                    <button class="league-btn" onclick="filterByLeague('Champions League')">Champions League</button>
+                </div>
+            </div>
+
+            <div class="sidebar-section user-wallet">
+                <h3>Ví tiền</h3>
+                <div class="wallet-info">
+                    <div class="wallet-item">
+                        <span>Số dư</span>
+                        <strong id="balance">0 ₫</strong>
+                    </div>
+                    <div class="wallet-item">
+                        <span>Tạm khoá</span>
+                        <strong id="locked">0 ₫</strong>
+                    </div>
+                </div>
+                <div class="wallet-buttons">
+                    <button class="btn btn-primary" onclick="openDepositModal()">Nạp tiền</button>
+                    <button class="btn btn-secondary" onclick="openWithdrawModal()">Rút tiền</button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <section class="matches-section">
+            <div class="section-header">
+                <h2>Các trận đấu hôm nay</h2>
+                <div class="view-options">
+                    <button class="view-btn active" onclick="changeView('grid')">📊</button>
+                    <button class="view-btn" onclick="changeView('list')">📋</button>
+                </div>
+            </div>
+
+            <!-- Matches Loading Skeleton -->
+            <div id="loadingSkeleton" class="matches-grid">
+                <div class="match-card skeleton"></div>
+                <div class="match-card skeleton"></div>
+                <div class="match-card skeleton"></div>
+            </div>
+
+            <!-- Matches Container -->
+            <div id="matchesContainer" class="matches-grid"></div>
+        </section>
+    </main>
+
+    <!-- Bet Slip -->
+    <div class="bet-slip" id="betSlip">
+        <div class="bet-slip-header">
+            <h3>Vé cược</h3>
+            <button class="bet-slip-close" onclick="toggleBetSlip()">×</button>
+        </div>
+        <div class="bet-slip-content">
+            <div id="betSlipItems"></div>
+            <div class="bet-slip-summary">
+                <div class="summary-item">
+                    <span>Tổng odds</span>
+                    <strong id="totalOdds">0.00</strong>
+                </div>
+                <div class="summary-item">
+                    <span>Tiền cược</span>
+                    <input type="number" id="betAmount" placeholder="0" min="1" oninput="calculateWin()">
+                </div>
+                <div class="summary-item highlight">
+                    <span>Tiền thắng</span>
+                    <strong id="possibleWin">0 ₫</strong>
+                </div>
+            </div>
+            <button class="btn btn-primary btn-block" onclick="placeBet()">Đặt cược</button>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="depositModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeDepositModal()">×</button>
+            <h2>Nạp tiền</h2>
+            <form onsubmit="handleDeposit(event)">
+                <div class="form-group">
+                    <label>Số tiền</label>
+                    <input type="number" required min="10000" placeholder="Tối thiểu 10,000">
+                </div>
+                <div class="form-group">
+                    <label>Phương thức</label>
+                    <select required>
+                        <option value="">Chọn phương thức</option>
+                        <option value="bank">Chuyển khoản ngân hàng</option>
+                        <option value="momo">MoMo</option>
+                        <option value="zalo">ZaloPay</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Nạp tiền</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="withdrawModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeWithdrawModal()">×</button>
+            <h2>Rút tiền</h2>
+            <form onsubmit="handleWithdraw(event)">
+                <div class="form-group">
+                    <label>Số tiền</label>
+                    <input type="number" required min="10000" placeholder="Tối thiểu 10,000">
+                </div>
+                <div class="form-group">
+                    <label>Ngân hàng</label>
+                    <input type="text" required placeholder="Tên ngân hàng">
+                </div>
+                <div class="form-group">
+                    <label>Số tài khoản</label>
+                    <input type="text" required placeholder="Số tài khoản">
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Rút tiền</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <script src="../assets/js/home.js"></script>
+</body>
+</html>

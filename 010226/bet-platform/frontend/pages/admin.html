@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - BET Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container navbar-content">
+            <div class="logo">BET<span>•</span>PLATFORM<span class="admin-badge">ADMIN</span></div>
+            <div class="nav-links">
+                <a href="#dashboard" class="nav-link active" onclick="switchTab('dashboard')">Dashboard</a>
+                <a href="#matches" class="nav-link" onclick="switchTab('matches')">Trận đấu</a>
+                <a href="#users" class="nav-link" onclick="switchTab('users')">Người dùng</a>
+                <a href="#bets" class="nav-link" onclick="switchTab('bets')">Cược</a>
+                <a href="#withdrawals" class="nav-link" onclick="switchTab('withdrawals')">Rút tiền</a>
+                <a href="#logs" class="nav-link" onclick="switchTab('logs')">Logs</a>
+            </div>
+            <div class="user-section">
+                <button onclick="logout()" class="btn btn-secondary">Đăng xuất</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container admin-main">
+        <!-- Dashboard Tab -->
+        <section id="dashboard" class="admin-tab active">
+            <h1>Dashboard Admin</h1>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-content">
+                        <p class="stat-label">Tổng User</p>
+                        <h3 class="stat-value" id="totalUsers">1,250</h3>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">💰</div>
+                    <div class="stat-content">
+                        <p class="stat-label">Tổng Nạp</p>
+                        <h3 class="stat-value" id="totalDeposits">5.0M ₫</h3>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">💸</div>
+                    <div class="stat-content">
+                        <p class="stat-label">Tổng Rút</p>
+                        <h3 class="stat-value" id="totalWithdrawals">3.5M ₫</h3>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🎲</div>
+                    <div class="stat-content">
+                        <p class="stat-label">Tổng Cược</p>
+                        <h3 class="stat-value" id="totalBets">25K</h3>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📈</div>
+                    <div class="stat-content">
+                        <p class="stat-label">Lợi nhuận</p>
+                        <h3 class="stat-value" id="systemProfit">1.5M ₫</h3>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🔴</div>
+                    <div class="stat-content">
+                        <p class="stat-label">Cược Đang Chạy</p>
+                        <h3 class="stat-value" id="activeBets">3.2K</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <h3>Thống kê hôm nay</h3>
+                    <p id="todayStats">Tổng cược: 450 | Nạp: 2.5M | Rút: 1.8M</p>
+                </div>
+                <div class="chart-card">
+                    <h3>Hoạt động gần đây</h3>
+                    <ul id="recentActivity" class="activity-list">
+                        <li>User john_doe đặt cược 500K</li>
+                        <li>Rút tiền được duyệt: 1M ₫</li>
+                        <li>User mới: alice_smith</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Matches Tab -->
+        <section id="matches" class="admin-tab">
+            <div class="tab-header">
+                <h1>Quản lý trận đấu</h1>
+                <button class="btn btn-primary" onclick="openMatchModal()">Thêm trận mới</button>
+            </div>
+
+            <div class="filter-bar">
+                <input type="text" id="matchFilter" placeholder="Tìm kiếm trận đấu..." onkeyup="filterMatches()">
+                <select id="leagueFilter" onchange="filterMatches()">
+                    <option value="">Tất cả giải</option>
+                    <option value="Premier League">Premier League</option>
+                    <option value="La Liga">La Liga</option>
+                </select>
+            </div>
+
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Trận đấu</th>
+                        <th>Giải</th>
+                        <th>Trạng thái</th>
+                        <th>Tỉ số</th>
+                        <th>Odds</th>
+                        <th>Thời gian</th>
+                        <th>Hành động</th>
+                    </tr>
+                </thead>
+                <tbody id="matchesTable">
+                    <tr>
+                        <td>1</td>
+                        <td>Man United vs Liverpool</td>
+                        <td>Premier League</td>
+                        <td><span class="badge badge-live">LIVE</span></td>
+                        <td>2 - 1</td>
+                        <td>2.10 | 3.20 | 3.50</td>
+                        <td>15:30</td>
+                        <td>
+                            <button class="btn btn-sm btn-secondary" onclick="editMatch(1)">Sửa</button>
+                            <button class="btn btn-sm btn-danger" onclick="deleteMatch(1)">Xóa</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Users Tab -->
+        <section id="users" class="admin-tab">
+            <div class="tab-header">
+                <h1>Quản lý người dùng</h1>
+            </div>
+
+            <div class="filter-bar">
+                <input type="text" id="userFilter" placeholder="Tìm kiếm user..." onkeyup="filterUsers()">
+                <select id="statusFilter" onchange="filterUsers()">
+                    <option value="">Tất cả trạng thái</option>
+                    <option value="active">Hoạt động</option>
+                    <option value="locked">Bị khoá</option>
+                </select>
+            </div>
+
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Username</th>
+                        <th>Email</th>
+                        <th>Số dư</th>
+                        <th>Trạng thái</th>
+                        <th>Ngày tạo</th>
+                        <th>Hành động</th>
+                    </tr>
+                </thead>
+                <tbody id="usersTable">
+                    <tr>
+                        <td>1</td>
+                        <td>john_doe</td>
+                        <td>john@example.com</td>
+                        <td>5.5M ₫</td>
+                        <td><span class="badge badge-success">Hoạt động</span></td>
+                        <td>2026-01-15</td>
+                        <td>
+                            <button class="btn btn-sm btn-secondary" onclick="editUser(1)">Chi tiết</button>
+                            <button class="btn btn-sm btn-warning" onclick="toggleUserLock(1)">Khoá</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Bets Tab -->
+        <section id="bets" class="admin-tab">
+            <div class="tab-header">
+                <h1>Quản lý cược</h1>
+            </div>
+
+            <div class="filter-bar">
+                <select id="betStatusFilter" onchange="filterBets()">
+                    <option value="">Tất cả trạng thái</option>
+                    <option value="active">Đang chạy</option>
+                    <option value="won">Thắng</option>
+                    <option value="lost">Thua</option>
+                </select>
+            </div>
+
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>User</th>
+                        <th>Trận</th>
+                        <th>Tiền cược</th>
+                        <th>Odds</th>
+                        <th>Trạng thái</th>
+                        <th>Ngày</th>
+                        <th>Hành động</th>
+                    </tr>
+                </thead>
+                <tbody id="betsTable">
+                    <tr>
+                        <td>1001</td>
+                        <td>john_doe</td>
+                        <td>Man United vs Liverpool</td>
+                        <td>500K ₫</td>
+                        <td>2.10</td>
+                        <td><span class="badge badge-live">Đang chạy</span></td>
+                        <td>2026-01-31 15:30</td>
+                        <td>
+                            <button class="btn btn-sm btn-danger" onclick="cancelBet(1001)">Huỷ</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Withdrawals Tab -->
+        <section id="withdrawals" class="admin-tab">
+            <div class="tab-header">
+                <h1>Duyệt rút tiền</h1>
+            </div>
+
+            <div class="filter-bar">
+                <select id="withdrawStatusFilter" onchange="filterWithdrawals()">
+                    <option value="">Tất cả</option>
+                    <option value="pending">Chờ duyệt</option>
+                    <option value="approved">Đã duyệt</option>
+                    <option value="rejected">Từ chối</option>
+                </select>
+            </div>
+
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>User</th>
+                        <th>Số tiền</th>
+                        <th>Ngân hàng</th>
+                        <th>Trạng thái</th>
+                        <th>Ngày yêu cầu</th>
+                        <th>Hành động</th>
+                    </tr>
+                </thead>
+                <tbody id="withdrawalsTable">
+                    <tr>
+                        <td>W001</td>
+                        <td>john_doe</td>
+                        <td>1.0M ₫</td>
+                        <td>VietcomBank - 1234567890</td>
+                        <td><span class="badge badge-warning">Chờ duyệt</span></td>
+                        <td>2026-01-31 14:20</td>
+                        <td>
+                            <button class="btn btn-sm btn-success" onclick="approveWithdraw(1)">Duyệt</button>
+                            <button class="btn btn-sm btn-danger" onclick="rejectWithdraw(1)">Từ chối</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Logs Tab -->
+        <section id="logs" class="admin-tab">
+            <div class="tab-header">
+                <h1>Logs hoạt động</h1>
+            </div>
+
+            <div class="filter-bar">
+                <input type="date" id="logDate">
+                <select id="logType" onchange="filterLogs()">
+                    <option value="">Tất cả loại</option>
+                    <option value="login">Đăng nhập</option>
+                    <option value="bet">Cược</option>
+                    <option value="deposit">Nạp tiền</option>
+                    <option value="withdraw">Rút tiền</option>
+                </select>
+            </div>
+
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Thời gian</th>
+                        <th>User</th>
+                        <th>Loại hoạt động</th>
+                        <th>Chi tiết</th>
+                        <th>Trạng thái</th>
+                    </tr>
+                </thead>
+                <tbody id="logsTable">
+                    <tr>
+                        <td>2026-01-31 16:45:30</td>
+                        <td>john_doe</td>
+                        <td>Đặt cược</td>
+                        <td>500K trên Man United</td>
+                        <td><span class="badge badge-success">Thành công</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <!-- Modals -->
+    <div id="matchModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeMatchModal()">×</button>
+            <h2>Thêm/Sửa trận đấu</h2>
+            <form onsubmit="handleMatchSubmit(event)">
+                <div class="form-group">
+                    <label>Giải đấu</label>
+                    <input type="text" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Đội nhà</label>
+                        <input type="text" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Đội khách</label>
+                        <input type="text" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Thời gian</label>
+                        <input type="datetime-local" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Trạng thái</label>
+                        <select required>
+                            <option value="scheduled">Sắp đá</option>
+                            <option value="live">Đang đá</option>
+                            <option value="finished">Kết thúc</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Tỉ số</label>
+                        <input type="text" placeholder="2-1">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Odds 1</label>
+                        <input type="number" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Odds X</label>
+                        <input type="number" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Odds 2</label>
+                        <input type="number" step="0.01" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Lưu</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="../assets/js/admin.js"></script>
+</body>
+</html>

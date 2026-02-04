@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="60" viewBox="0 0 160 60">
+  <rect width="160" height="60" rx="8" fill="#7c3aed" />
+  <g transform="translate(12,10)">
+    <rect x="8" y="8" width="32" height="24" rx="6" fill="#fff" />
+    <circle cx="24" cy="20" r="6" fill="#7c3aed" />
+  </g>
+  <text x="78" y="34" font-family="Poppins, Inter, sans-serif" font-size="14" fill="#fff" dominant-baseline="middle">La Liga</text>
+</svg>

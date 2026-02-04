@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="60" viewBox="0 0 160 60">
+  <rect width="160" height="60" rx="8" fill="#059669" />
+  <g transform="translate(12,10)">
+    <circle cx="24" cy="20" r="16" fill="#fff" />
+    <path d="M24 8 A16 12 0 0 1 40 20 A16 12 0 0 1 24 32 A16 12 0 0 1 8 20 A16 12 0 0 1 24 8 Z" fill="none" stroke="#059669" stroke-width="2" />
+  </g>
+  <text x="78" y="34" font-family="Poppins, Inter, sans-serif" font-size="14" fill="#fff" dominant-baseline="middle">World Cup</text>
+</svg>
